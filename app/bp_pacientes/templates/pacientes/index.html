@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center py-3">
+        <h4 class="mb-0 fw-bold">Pacientes</h4>
+        <a href="{{ url_for('bp_pacientes.create') }}" class="btn btn-light btn-sm fw-bold text-dark">Crear Paciente</a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Telefono</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in pacientes %}
+                    <tr>
+                        <td class="ps-4 fw-bold text-muted">#{{ item.id }}</td>
+                        <td class="fw-semibold">{{ item.nombre }}</td>
+                        <td>{{ item.telefono }}</td>
+                        <td class="text-center">
+                            <a href="{{ url_for('bp_pacientes.edit', id=item.id) }}" class="btn btn-warning btn-sm me-1 fw-semibold text-dark">Editar</a>
+                            <a href="{{ url_for('bp_pacientes.delete', id=item.id) }}" class="btn btn-danger btn-sm" 
+                            onclick="return confirm('Eliminar paciente')">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">No hay pacientes</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

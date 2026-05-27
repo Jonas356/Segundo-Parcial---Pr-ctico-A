@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center py-3">
+        <h4 class="mb-0 fw-bold">Medicos</h4>
+        <a href="{{ url_for('bp_medicos.create') }}" class="btn btn-light btn-sm fw-bold text-success">Crear Médico</a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Nombre del Medico</th>
+                        <th>Especialidad</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in medicos %}
+                    <tr>
+                        <td class="ps-4 fw-bold text-muted">#{{ item.id }}</td>
+                        <td class="fw-semibold">{{ item.nombre }}</td>
+                        <td><span class="badge text-dark px-3 rounded-pill fs-6">{{ item.especialidad }}</span></td>
+                        <td class="text-center">
+                            <a href="{{ url_for('bp_medicos.edit', id=item.id) }}" class="btn btn-warning btn-sm me-1 fw-semibold text-dark">Editar</a>
+                            <a href="{{ url_for('bp_medicos.delete', id=item.id) }}" class="btn btn-danger btn-sm" 
+                            onclick="return confirm('Eliminar Medico')">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">No hay medicos</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

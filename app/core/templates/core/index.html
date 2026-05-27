@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border text-center">
+    <h1 class="display-5 fw-bold ">Home Page - Jhonatan</h1>
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a href="{{ url_for('bp_medicos.index') }}" class="btn btn-success px-4">Medicos</a>
+        <a href="{{ url_for('bp_pacientes.index') }}" class="btn btn-success px-4">Pacientes</a>
+        <a href="{{ url_for('bp_citas.index') }}" class="btn btn-success px-4">Citas</a>
+    </div>
+</div>
+{% endblock %}

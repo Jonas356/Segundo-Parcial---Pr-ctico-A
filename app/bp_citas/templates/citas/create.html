@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white text-center py-3"><h5 class="mb-0">Crear una Cita</h5></div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('bp_citas.create') }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Medico:</label>
+                        <select name="medico_id" class="form-select" required>
+                            <option value="" disabled selected>Elija Medico</option>
+                            {% for m in medicos %}
+                            <option value="{{ m.id }}">{{ m.nombre }} ({{ m.especialidad }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Paciente:</label>
+                        <select name="paciente_id" class="form-select" required>
+                            <option value="" disabled selected>Elija Paciente</option>
+                            {% for p in pacientes %}
+                            <option value="{{ p.id }}">{{ p.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col">
+                            <label class="form-label fw-semibold text-secondary">Fecha:</label>
+                            <input type="date" name="fecha" class="form-control" required>
+                        </div>
+                        <div class="col">
+                            <label class="form-label fw-semibold text-secondary">Hora:</label>
+                            <input type="time" name="hora" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Confirmar</button>
+                        <a href="{{ url_for('bp_citas.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

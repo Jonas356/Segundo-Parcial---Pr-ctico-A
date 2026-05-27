@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Citas</h4>
+        <a href="{{ url_for('bp_citas.create') }}" class="btn btn-light btn-sm fw-bold">Crear Cita</a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4">ID</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Medico</th>
+                    <th>Paciente</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in citas %}
+                <tr>
+                    <td class="ps-4">#0{{ item.id }}</td>
+                    <td class="fw-bold">{{ item.fecha }}</td>
+                    <td><span class="badge bg-secondary fs-6">{{ item.hora }}</span></td>
+                    <td>{{ item.medico.nombre }} <small class="text-muted">({{ item.medico.especialidad }})</small></td>
+                    <td>{{ item.paciente.nombre }}</td>
+                    <td class="text-center">
+                        <a href="{{ url_for('bp_citas.edit', id=item.id) }}" class="btn btn-warning btn-sm me-1">Editar</a>
+                        <a href="{{ url_for('bp_citas.delete', id=item.id) }}" class="btn btn-danger btn-sm" 
+                        onclick="return confirm('Cancelar cita')">Cancelar</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center py-3 text-muted">No hay citas</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
